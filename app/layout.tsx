@@ -40,6 +40,7 @@ export const metadata: Metadata = {
     "Backend Engineer",
     "Microservices",
     "Software Engineer",
+    "Rust",
     "Cross-border payments",
     "ISO 20022",
     "SWIFT",
@@ -108,6 +109,7 @@ const personJsonLd = {
     "REST APIs",
     "Cross-border payments",
     "ISO 20022",
+    "Rust",
   ],
 };
 
