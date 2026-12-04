@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { Project } from "@/constants";
+import ApexDiagram from "./diagrams/ApexDiagram";
 import BankwaveDiagram from "./diagrams/BankwaveDiagram";
 import SynthForgeDiagram from "./diagrams/SynthForgeDiagram";
 import SatelliteChart from "./diagrams/SatelliteChart";
@@ -11,9 +12,10 @@ import SatelliteChart from "./diagrams/SatelliteChart";
 // constants/index.ts you MUST update this map or projects get each other's
 // diagrams (it fails silently - nothing errors, the wrong visual just renders).
 const DIAGRAMS: Record<string, { label: string; Component: React.FC }> = {
-  "01": { label: "How it works", Component: SynthForgeDiagram },
-  "02": { label: "System architecture", Component: BankwaveDiagram },
-  "03": { label: "Model accuracy", Component: SatelliteChart },
+  "01": { label: "How the engine works", Component: ApexDiagram },
+  "02": { label: "How it works", Component: SynthForgeDiagram },
+  "03": { label: "System architecture", Component: BankwaveDiagram },
+  "04": { label: "Model accuracy", Component: SatelliteChart },
 };
 
 // Two-letter monogram from a project title, mirroring the ghost "TN"

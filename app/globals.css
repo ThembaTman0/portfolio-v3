@@ -540,7 +540,7 @@ body::before {
 
 .project-grid {
   display: grid;
-  grid-template-columns: 80px 1fr auto;
+  grid-template-columns: 80px minmax(0, 1fr) auto;
   gap: 2.5rem;
   align-items: start;
   padding: 3rem 1rem 3rem 0;
@@ -628,28 +628,28 @@ body::before {
 
 .about-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 5rem;
   align-items: start;
 }
 
 .exp-row {
   display: grid;
-  grid-template-columns: 160px 1fr 1fr;
+  grid-template-columns: 160px minmax(0, 1fr) minmax(0, 1fr);
   gap: 2.5rem;
   align-items: start;
 }
 
 .contact-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 6rem;
   align-items: center;
 }
 
 .skills-header {
   display: grid;
-  grid-template-columns: 1fr 2fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
   gap: 4rem;
   align-items: end;
 }
@@ -657,15 +657,22 @@ body::before {
 /* Skills showcase: category rail + skill list */
 .skills-showcase {
   display: grid;
-  grid-template-columns: 240px 1fr;
+  grid-template-columns: 240px minmax(0, 1fr);
   gap: 4rem;
   align-items: start;
 }
 
+/* minmax(0, 1fr), not 1fr: a plain fr track is never smaller than its content's
+   min-content width, so one wide child (the SynthForge code card) pushed the
+   column past the panel and the overflow was clipped instead of wrapping. */
 .case-study-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 2.5rem;
+  /* Case-study copy carries long unbreakable tokens (class and package names
+     like jakarta.persistence.metamodel.Metamodel). Let those break rather
+     than run out of the column on a narrow phone. */
+  overflow-wrap: break-word;
 }
 
 /* ── About stats ─────────────────────────────────────────────── */
@@ -781,11 +788,11 @@ html.reduce-fx .mobile-menu {
     padding: 5rem 1.5rem;
   }
   .about-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 3rem;
   }
   .exp-row {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 1rem;
   }
   .exp-tech {
@@ -793,16 +800,16 @@ html.reduce-fx .mobile-menu {
     padding-top: 0.4rem;
   }
   .contact-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 3rem;
   }
   .skills-header {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 1.6rem;
     align-items: start;
   }
   .skills-showcase {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 2rem;
   }
   .skills-rail {
@@ -820,7 +827,7 @@ html.reduce-fx .mobile-menu {
     background: rgba(200, 160, 90, 0.06) !important;
   }
   .project-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 1.4rem;
     padding: 2.4rem 0;
   }
@@ -829,6 +836,10 @@ html.reduce-fx .mobile-menu {
   }
   .project-links {
     flex-direction: row;
+    /* Three links (Code, Maven Central, Article) do not fit on one phone
+       line, and the row does not scroll, so let them wrap instead of
+       running off the screen. */
+    flex-wrap: wrap;
     align-items: center;
     padding-top: 0.2rem;
   }
@@ -839,7 +850,7 @@ html.reduce-fx .mobile-menu {
     margin-bottom: 3rem;
   }
   .case-study-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 1.6rem;
     padding-left: 0 !important;
   }

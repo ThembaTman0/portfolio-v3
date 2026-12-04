@@ -20,6 +20,7 @@ export const SKILLS = [
   { name: "SOAP web services", proficiency: "3+ years", category: "Backend" },
   { name: "XML / XSD", proficiency: "3+ years", category: "Backend" },
   { name: "Apache ActiveMQ", proficiency: "3+ years", category: "Backend" },
+  { name: "Rust", proficiency: "Side project", category: "Backend" },
   { name: "SQL / MySQL", proficiency: "3+ years", category: "Data" },
   { name: "Oracle SQL", proficiency: "3+ years", category: "Data" },
   { name: "Git & CI/CD", proficiency: "3+ years", category: "DevOps" },
@@ -60,6 +61,26 @@ export const PROJECTS: Project[] = [
   {
     id: "01",
     featured: true,
+    title: "Apex Download Manager",
+    subtitle: "Rust · Tauri · Windows and Linux",
+    description:
+      "A download manager with a Rust engine that splits each file across up to 32 connections, resumes from the exact byte using ETag and If-Range checks, and verifies the result with SHA-256. Open source under GPL v3, with browser extensions for Chrome, Edge and Firefox.",
+    tags: ["Rust", "Tauri", "React", "TypeScript", "Browser extensions"],
+    github: "https://github.com/ThembaTman0/apex-download-manager",
+    demo: "https://apexdownloadmanager.com",
+    demoLabel: "Website",
+    caseStudy: {
+      problem:
+        "A stalled download usually means starting again, and the tools that avoid that are ad-supported, closed source, or both.",
+      approach:
+        "A Rust engine writes byte ranges from parallel connections into one preallocated file, so a resumed download continues at the exact byte it stopped on, checked with ETag and If-Range. A Tauri shell and a React interface sit on top, with browser extensions for Chrome, Edge and Firefox. A crash-resume test in CI kills the process mid-download and checks that the file still completes correctly.",
+      impact:
+        "22 releases since July 2026 and more than 2,500 installer downloads across Windows and Linux. 70 GitHub stars, 14 issues and pull requests from 8 people outside the project, and a merged performance contribution from one of them.",
+    },
+  },
+  {
+    id: "02",
+    featured: true,
     title: "SynthForge",
     subtitle: "Java 21 · Spring Boot · Maven Central",
     description:
@@ -87,7 +108,7 @@ export const PROJECTS: Project[] = [
     },
   },
   {
-    id: "02",
+    id: "03",
     title: "Bankwave V2.0 - Microservices Banking Platform",
     subtitle: "Java · Spring Boot · Microservices",
     description:
@@ -111,7 +132,7 @@ export const PROJECTS: Project[] = [
     },
   },
   {
-    id: "03",
+    id: "04",
     title: "Satellite Image Classification",
     subtitle: "Python · HOG + DAISY · SVM",
     description:
