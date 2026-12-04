@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, DM_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
@@ -8,17 +8,29 @@ import MotionProvider from "@/components/MotionProvider";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 
-const fraunces = Fraunces({
-  subsets: ["latin"],
-  weight: ["300", "400", "700"],
-  style: ["normal", "italic"],
+// Self-hosted rather than next/font/google. The Google loader fetches the
+// font CSS during the build, and that fetch failed on both Vercel and GitHub
+// Actions on 2026-12-04 ("An error occurred in next/font"), breaking builds
+// that had nothing to do with fonts. These are the same latin variable
+// subsets Google serves, committed in app/fonts with their OFL licence, so
+// the build needs no network at all.
+const fraunces = localFont({
+  src: [
+    { path: "./fonts/fraunces-latin.woff2", weight: "300 700", style: "normal" },
+    {
+      path: "./fonts/fraunces-latin-italic.woff2",
+      weight: "300 700",
+      style: "italic",
+    },
+  ],
   variable: "--font-fraunces",
   display: "swap",
 });
 
-const dmSans = DM_Sans({
-  subsets: ["latin"],
-  weight: ["300", "400", "500"],
+const dmSans = localFont({
+  src: [
+    { path: "./fonts/dm-sans-latin.woff2", weight: "300 500", style: "normal" },
+  ],
   variable: "--font-dm-sans",
   display: "swap",
 });
